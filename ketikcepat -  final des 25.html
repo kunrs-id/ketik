@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KetikCepat – Tes dan Belajar Mengetik Bahasa Indonesia</title>
+<style>
+:root{--bg:#e8edf2;--card:#fafcfd;--tx:#16202e;--mut:#66758a;--ac:#0f766e;--onac:#fff;--ok:#15803d;--bad:#d1432f;--bd:#d2dae3;--hl:#cdeee9;color-scheme:light}
+[data-theme=dark]{--bg:#0e1621;--card:#16212f;--tx:#e6edf5;--mut:#8497ae;--ac:#4fd1c0;--onac:#06231f;--ok:#5fd68a;--bad:#ff7a66;--bd:#27384b;--hl:#1d4a49;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;padding:.7rem 1.2rem;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5}
+.logo{font:italic 800 1.4rem Georgia,"Times New Roman",serif;margin-right:auto;letter-spacing:-.01em}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--bd);border-radius:8px;padding:.35rem .85rem;cursor:pointer}
+button:hover{border-color:var(--ac)}button:focus-visible,#area:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+button.on{background:var(--ac);border-color:var(--ac);color:var(--onac)}
+main{max-width:940px;margin:0 auto;padding:1.2rem}
+h3{margin:0 0 .4rem;font-family:Georgia,serif}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:1.2rem;margin:1rem 0;position:relative}
+.bar{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}.grp{display:flex;gap:.3rem}
+.mut{color:var(--mut);font-size:.92rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1rem}
+.stats>div,.rg>div{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:.5rem;text-align:center}
+.stats b,.rg b{display:block;font-size:1.7rem;line-height:1.3;color:var(--ac)}.rg b{font-size:1.35rem}
+small{color:var(--mut)}
+#area{cursor:text;min-height:11rem;overflow:hidden}
+#area::after{content:"Klik di sini untuk mulai mengetik";position:absolute;inset:0;display:grid;place-items:center;font-weight:600;background:color-mix(in srgb,var(--card) 80%,transparent);backdrop-filter:blur(4px)}
+#area.foc::after,#area.dn::after{display:none}
+#inp{position:absolute;left:0;top:0;opacity:0;width:1px;height:1px;border:0;padding:0}
+#text{height:7.2rem;overflow:hidden;position:relative;font:1.4rem/2.4rem ui-monospace,Menlo,Consolas,monospace;color:var(--mut)}
+#text .ok,#cw .ok{color:var(--tx)}
+.bad{color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,transparent);border-radius:3px}
+.cur{background:var(--hl);border-radius:3px;box-shadow:0 2px 0 var(--ac)}
+#wv{text-align:center;padding:.3rem}
+#prev{min-height:2rem;display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+#prev .ok{color:var(--ok)}#prev .bad{padding:0 .3rem}
+#cw{font:700 3.2rem/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--mut);letter-spacing:.04em;word-break:break-all}
+#nx{color:var(--mut);font-size:1.2rem;white-space:pre-wrap}
+.big{font:800 3.4rem/1.2 Georgia,serif;color:var(--ac)}.big small{font:500 1rem system-ui}
+.rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.6rem;margin:.8rem 0 1rem}
+.lw{display:grid;grid-template-columns:240px 1fr;gap:1rem}.lw>*{min-width:0}
+.ls{display:block;width:100%;text-align:left;margin:.25rem 0;font-size:.92rem}
+#drill{font:1.7rem/2.7rem ui-monospace,Menlo,Consolas,monospace;color:var(--mut);word-break:break-word}
+#drill .ok{color:var(--ok)}#drill .sp{border-bottom:2px solid var(--bd)}
+#fi{text-align:center;margin-bottom:.5rem;min-height:1.6rem}
+.chip{display:inline-block;width:.9em;height:.9em;border-radius:50%;background:var(--fc);vertical-align:-1px}
+.kr{display:flex;justify-content:center;gap:5px;margin:5px 0}
+.r1{padding-left:clamp(8px,2.4vw,18px)}.r2{padding-left:clamp(22px,6vw,42px)}
+.key{--w:clamp(24px,7.6vw,46px);width:var(--w);height:var(--w);display:grid;place-items:center;border-radius:8px;font:600 .9rem ui-monospace,monospace;text-transform:uppercase;font-style:normal;position:relative;transition:transform .08s;
+background:color-mix(in srgb,var(--fc) 28%,var(--card));border:1px solid color-mix(in srgb,var(--fc) 55%,var(--bd))}
+.key.nx{transform:translateY(-2px) scale(1.08);box-shadow:0 0 0 3px var(--ac);background:var(--fc);color:#10202e;z-index:1}
+.key.bad{background:var(--bad)!important;color:#fff}.key.hit{background:var(--ok)!important}
+.key[data-k=f]::after,.key[data-k=j]::after{content:"";position:absolute;bottom:5px;width:40%;height:2px;background:currentColor;opacity:.6}
+.sp8{width:clamp(120px,42vw,280px)}
+.f0{--fc:#e57373}.f1{--fc:#f0a04b}.f2{--fc:#e5c845}.f3{--fc:#6cc070}.f4{--fc:#4db6ac}.f5{--fc:#5aa9e6}.f6{--fc:#8d7ae6}.f7{--fc:#d06bb8}.f8{--fc:#9aa0a6}
+ul{margin:.3rem 0 0;padding-left:1.2rem}kbd{border:1px solid var(--bd);border-radius:4px;padding:0 .35rem;font-size:.85em}
+@media(max-width:760px){.lw{grid-template-columns:1fr}#cw{font-size:2.3rem}#text{font-size:1.1rem;line-height:2rem;height:6rem}}
+@media(prefers-reduced-motion:reduce){.key{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">KetikCepat</div>
+ <nav class="grp"><button class="tab on" data-v="tes">Tes Mengetik</button><button class="tab" data-v="belajar">Belajar Mengetik</button></nav>
+ <button id="th" title="Ganti tema terang/gelap">Tema</button>
+</header>
+<main>
+<section id="tes">
+ <div class="bar">
+  <div class="grp" id="gm"><button data-m="kalimat" class="on">Kalimat penuh</button><button data-m="kata">Per kata</button></div>
+  <div class="grp" id="gd"><button data-d="30">30 detik</button><button data-d="60" class="on">60 detik</button><button data-d="120">120 detik</button></div>
+  <span class="mut" id="best"></span>
+ </div>
+ <div class="stats"><div><b id="sT">60</b><small>detik tersisa</small></div><div><b id="sW">0</b><small>kata per menit</small></div><div><b id="sA">100%</b><small>akurasi</small></div></div>
+ <div id="area" class="card" tabindex="-1">
+  <input id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Kolom ketik">
+  <div id="text"></div>
+  <div id="wv" hidden><div id="prev"></div><div id="cw"></div><div id="nx"></div></div>
+ </div>
+ <p class="mut">Waktu berjalan sejak tombol pertama ditekan. Tekan <kbd>Esc</kbd> kapan saja untuk mengulang. Mode per kata: ketik satu kata lalu tekan <kbd>Spasi</kbd> untuk lanjut ke kata berikutnya.</p>
+ <div id="res" class="card" hidden></div>
+</section>
+
+<section id="belajar" hidden>
+ <div class="lw">
+  <aside class="card" style="align-self:start"><h3>Pelajaran</h3><div id="ll"></div></aside>
+  <div>
+   <div class="card" id="tipc" style="margin-top:0"></div>
+   <div class="stats" style="margin-top:0"><div><b id="lP">0%</b><small>progres</small></div><div><b id="lW">0</b><small>kata per menit</small></div><div><b id="lA">100%</b><small>akurasi</small></div></div>
+   <div class="card"><div id="drill"></div></div>
+   <div class="card"><div id="fi"></div><div id="kb"></div></div>
+   <div id="lres" class="card" hidden></div>
+  </div>
+ </div>
+ <div class="card">
+  <h3>Dasar mengetik sepuluh jari</h3>
+  <ul>
+   <li>Mulai dari posisi awal: jari kiri di <b>A S D F</b>, jari kanan di <b>J K L ;</b>, dan kedua jempol di spasi.</li>
+   <li>Setiap jari punya daerahnya sendiri, lihat warna pada keyboard di atas. Setelah menekan tombol, kembalikan jari ke posisi awal.</li>
+   <li>Pandangan ke layar, bukan ke keyboard. Kalau ragu, lirik gambar keyboard di halaman ini.</li>
+   <li>Utamakan ketepatan dulu. Kecepatan akan naik sendiri setelah jari hafal letak tombol.</li>
+   <li>Duduk tegak, siku sekitar 90 derajat, pergelangan tangan tidak bertumpu keras pada meja. Latihan pendek 15 menit setiap hari lebih ampuh daripada satu jam sekali seminggu.</li>
+   <li>Latihan di sini memakai huruf kecil. Penggunaan <kbd>Shift</kbd> untuk huruf kapital bisa dilatih di tab Tes Mengetik.</li>
+  </ul>
+ </div>
+</section>
+<p class="mut" style="text-align:center">Semua berjalan di browser kamu sendiri tanpa internet. Rekor tersimpan di perangkat ini.</p>
+</main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const S=["Pagi ini udara terasa sejuk, burung berkicau di antara dahan pohon.","Komunikasi yang baik dimulai dari kemauan untuk mendengarkan orang lain.","Mahasiswa perlu membaca banyak referensi sebelum menulis karya ilmiah.","Teknologi informasi mengubah cara manusia bertukar kabar setiap hari.","Kebiasaan berlatih setiap hari akan membuat jari bergerak lebih lincah.","Hujan turun deras sejak sore, jalanan di depan kampus mulai tergenang.","Media sosial memberi ruang bagi siapa saja untuk menyampaikan pendapat.","Seorang jurnalis harus teliti memeriksa fakta sebelum berita diterbitkan.","Ibu menyiapkan sarapan sederhana berupa nasi hangat, telur, dan sambal.","Diskusi kelompok berjalan lancar karena setiap anggota berani bertanya.","Perpustakaan menjadi tempat favorit untuk mengerjakan tugas dengan tenang.","Keterampilan mengetik sepuluh jari sangat membantu saat menyelesaikan skripsi.","Pesan yang disampaikan dengan jelas akan lebih mudah dipahami penerima.","Kami berjalan menyusuri pantai sambil menikmati matahari yang perlahan terbenam.","Rapat organisasi dimulai tepat waktu dan selesai sebelum azan magrib.","Kopi hangat dan musik pelan menemani malam yang panjang di ruang belajar.","Bahasa Indonesia adalah alat pemersatu bagi beragam suku di seluruh nusantara.","Tulisan yang baik lahir dari proses menulis, membaca, dan menyunting.","Pasar tradisional selalu ramai pada akhir pekan, penuh suara pedagang.","Penelitian kualitatif berusaha memahami makna di balik perilaku manusia.","Dengan sabar dan tekun, kecepatan mengetik pasti meningkat dari waktu ke waktu.","Foto yang menarik mampu bercerita lebih banyak daripada ratusan kata.","Dosen meminta seluruh mahasiswa mengumpulkan laporan paling lambat hari Jumat.","Jaringan internet di desa itu kini sudah dapat dijangkau dengan baik."];
+const W=[...new Set("saya kamu kami mereka rumah sekolah kampus belajar membaca menulis bicara dengar cepat lambat besar kecil indah cantik bersih sehat makan minum tidur bangun pagi siang sore malam hari minggu bulan tahun waktu tempat orang teman keluarga ibu bapak kakak adik guru dosen murid buku pena kertas meja kursi jendela pintu kota desa jalan pasar toko kendaraan sepeda motor mobil kereta pesawat kapal laut gunung sungai hutan pohon bunga daun hujan angin matahari bintang langit tanah air api udara kerja usaha harapan cita mimpi semangat berani jujur sabar rajin tekun bahagia sedih marah senang takut ingin butuh punya harus bisa akan sudah belum masih sedang selalu kadang sering jarang berita media pesan informasi komunikasi budaya bahasa pendapat gagasan karya".split(" "))];
+
+/* ---------- Tema ---------- */
+function setTh(t){document.documentElement.dataset.theme=t;store.set('th',t)}
+setTh(store.get('th',matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+$('#th').onclick=()=>setTh(document.documentElement.dataset.theme==='dark'?'light':'dark');
+
+/* ---------- Tes mengetik ---------- */
+const inp=$('#inp'),area=$('#area');
+let view='tes',mode='kalimat',dur=60,T={};
+const lv=w=>w<15?'Pemula':w<30?'Berkembang':w<45?'Cukup lancar':w<60?'Lancar':w<80?'Cepat':'Sangat cepat';
+const bestKey=()=>'best_'+mode+'_'+dur;
+const bestTxt=()=>$('#best').textContent='Rekor: '+store.get(bestKey(),0)+' kata per menit';
+function reset(){
+ clearInterval(T.iv);
+ T={on:false,fin:false,left:dur,keys:0,good:0,prev:0,ok:0,okW:0,badW:0,wi:0,log:[],t:'',w:[],t0:0};
+ if(mode==='kalimat')T.t=shuffle(S).join(' ');else T.w=shuffle(W).concat(shuffle(W),shuffle(W));
+ inp.value='';inp.disabled=false;inp.maxLength=mode==='kalimat'?T.t.length:40;
+ $('#text').hidden=mode!=='kalimat';$('#wv').hidden=mode!=='kata';
+ $('#res').hidden=true;area.classList.remove('dn');
+ render();stats();bestTxt();inp.focus();
+}
+function render(){
+ const v=inp.value;
+ if(mode==='kalimat'){
+  let h='',ok=0;
+  for(let i=0;i<T.t.length;i++){let c='';
+   if(i<v.length){c=v[i]===T.t[i]?'ok':'bad';if(c==='ok')ok++}else if(i===v.length)c='cur';
+   h+='<span class="'+c+'">'+esc(T.t[i])+'</span>'}
+  T.ok=ok;const tx=$('#text');tx.innerHTML=h;
+  const cu=tx.querySelector('.cur');if(cu)tx.scrollTop=Math.max(0,cu.offsetTop-40);
+ }else{
+  const cur=T.w[T.wi];let h='';
+  for(let i=0;i<cur.length;i++)h+='<span class="'+(i<v.length?(v[i]===cur[i]?'ok':'bad'):i===v.length?'cur':'')+'">'+cur[i]+'</span>';
+  if(v.length>cur.length)h+='<span class="bad">'+esc(v.slice(cur.length))+'</span>';
+  $('#cw').innerHTML=h;
+  $('#prev').innerHTML=T.log.slice(-5).map(x=>'<span class="'+(x[1]?'ok':'bad')+'">'+x[0]+'</span>').join('')||'&nbsp;';
+  $('#nx').textContent=T.w.slice(T.wi+1,T.wi+7).join('   ');
+ }
+}
+function stats(){
+ const s=T.on?Math.max((Date.now()-T.t0)/1000,3):0;
+ $('#sT').textContent=Math.ceil(T.left);
+ $('#sW').textContent=s?Math.round(T.ok/5/(s/60)):0;
+ $('#sA').textContent=(T.keys?Math.round(T.good/T.keys*100):100)+'%';
+}
+function start(){if(T.on)return;T.on=true;T.t0=Date.now();T.iv=setInterval(()=>{T.left=Math.max(dur-(Date.now()-T.t0)/1000,0);stats();if(T.left<=0)finish()},200)}
+function finish(){
+ if(T.fin)return;T.fin=true;clearInterval(T.iv);
+ const s=Math.min(Math.max((Date.now()-T.t0)/1000,1),dur),m=s/60;
+ const wpm=Math.round(T.ok/5/m),raw=Math.round(T.keys/5/m),acc=T.keys?Math.round(T.good/T.keys*100):0;
+ const b=store.get(bestKey(),0),nb=wpm>b&&wpm>0;if(nb)store.set(bestKey(),wpm);
+ inp.blur();inp.disabled=true;area.classList.add('dn');
+ $('#sT').textContent=Math.ceil(Math.max(dur-s,0));$('#sW').textContent=wpm;$('#sA').textContent=acc+'%';
+ const kata=mode==='kata';
+ $('#res').innerHTML='<h3>'+(nb?'Rekor baru! ':'')+'Hasil tes</h3><div class="big">'+wpm+' <small>kata per menit</small></div><p class="mut">Tingkat: <b>'+lv(wpm)+'</b>'+(acc<90?'. Akurasi masih di bawah 90%, coba lebih pelan dan teliti.':'.')+'</p><div class="rg"><div><b>'+acc+'%</b><small>akurasi</small></div><div><b>'+raw+'</b><small>kecepatan kotor</small></div><div><b>'+Math.round(s)+' dtk</b><small>waktu</small></div><div><b>'+(kata?T.okW+' / '+T.badW:T.ok)+'</b><small>'+(kata?'kata benar / salah':'karakter benar')+'</small></div></div><button class="on" id="again">Ulangi tes</button>';
+ $('#res').hidden=false;$('#again').onclick=reset;bestTxt();
+ $('#res').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+inp.addEventListener('input',()=>{
+ if(T.fin)return;
+ const v=inp.value;
+ if(!T.on&&mode==='kata'&&!v.trim()){inp.value='';return}
+ start();
+ if(mode==='kalimat'){
+  for(let i=T.prev;i<v.length;i++){T.keys++;if(v[i]===T.t[i])T.good++}
+  T.prev=v.length;render();
+  if(v.length>=T.t.length){stats();finish();return}
+ }else{
+  const cur=T.w[T.wi];
+  for(let i=T.prev;i<v.length;i++){if(v[i]===' ')continue;T.keys++;if(v[i]===cur[i])T.good++}
+  T.prev=v.length;
+  if(/\s$/.test(v)){const w=v.trim();
+   if(w){const ok=w===cur;T.log.push([cur,ok]);if(ok){T.ok+=cur.length+1;T.okW++}else T.badW++;T.wi++}
+   inp.value='';T.prev=0}
+  render();
+ }
+ stats();
+});
+['paste','drop'].forEach(n=>inp.addEventListener(n,e=>e.preventDefault()));
+inp.onfocus=()=>area.classList.add('foc');inp.onblur=()=>area.classList.remove('foc');
+area.onclick=()=>{if(!T.fin)inp.focus()};
+$$('#gm button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;$$('#gm button').forEach(x=>x.classList.toggle('on',x===b));reset()});
+$$('#gd button').forEach(b=>b.onclick=()=>{dur=+b.dataset.d;$$('#gd button').forEach(x=>x.classList.toggle('on',x===b));reset()});
+
+/* ---------- Belajar mengetik ---------- */
+const FM={};[['qaz',0],['wsx',1],['edc',2],['rfvtgb',3],['yhnujm',4],['ik,',5],['ol.',6],['p;',7]].forEach(([s,f])=>[...s].forEach(c=>FM[c]=f));FM[' ']=8;
+const FN=['kelingking kiri','jari manis kiri','jari tengah kiri','telunjuk kiri','telunjuk kanan','jari tengah kanan','jari manis kanan','kelingking kanan','jempol'];
+const KB={};
+$('#kb').innerHTML=['qwertyuiop','asdfghjkl;','zxcvbnm,.'].map((r,i)=>'<div class="kr r'+i+'">'+[...r].map(c=>'<i class="key f'+FM[c]+'" data-k="'+c+'">'+c+'</i>').join('')+'</div>').join('')+'<div class="kr"><i class="key f8 sp8" data-k=" ">spasi</i></div>';
+$$('#kb .key').forEach(e=>KB[e.dataset.k]=e);
+const A1='asdf',A2='asdfjkl',A3='asdfghjkl',A4=A3+'qwert',A5=A4+'yuiop',A6=A5+'zxcvb',A7=A6+'nm,.';
+const L=[
+ {n:'Baris tengah kiri',nw:A1,k:A1,tip:'Letakkan jari kiri di A, S, D, F: kelingking di A, jari manis di S, jari tengah di D, telunjuk di F. Rasakan tonjolan kecil pada tombol F sebagai penanda posisi awal.'},
+ {n:'Baris tengah kanan',nw:'jkl',k:A2,tip:'Telunjuk kanan di J (juga ada tonjolan kecil), jari tengah di K, jari manis di L. Jempol selalu siap di spasi.'},
+ {n:'Telunjuk ke tengah',nw:'gh',k:A3,tip:'G dan H dijangkau telunjuk dengan bergeser ke samping. Setelah menekan, langsung kembalikan jari ke F atau J.'},
+ {n:'Baris atas kiri',nw:'qwert',k:A4,tip:'Jari naik satu baris lalu kembali ke tengah. Q kelingking, W jari manis, E jari tengah, R dan T telunjuk.'},
+ {n:'Baris atas kanan',nw:'yuiop',k:A5,tip:'Y dan U dijangkau telunjuk kanan, I jari tengah, O jari manis, P kelingking.'},
+ {n:'Baris bawah kiri',nw:'zxcvb',k:A6,tip:'Jari turun satu baris. Z kelingking, X jari manis, C jari tengah, V dan B telunjuk kiri.'},
+ {n:'Baris bawah kanan dan tanda baca',nw:'nm,.',k:A7,tip:'N dan M dipegang telunjuk kanan, koma oleh jari tengah, titik oleh jari manis.'},
+ {n:'Kata bahasa Indonesia',t:'w',tip:'Sekarang semua huruf dipakai dalam kata sungguhan. Jaga irama yang stabil, jangan terburu-buru.'},
+ {n:'Kalimat lengkap',t:'s',tip:'Latihan terakhir: kalimat utuh dengan koma dan titik, semuanya dalam huruf kecil. Jaga ritme dan tetap tenang.'}
+];
+let li=0,D={},done=store.get('done',[]);
+function gen(l){
+ if(l.t==='w')return shuffle(W).slice(0,14).join(' ');
+ if(l.t==='s')return shuffle(S).slice(0,3).map(s=>s.toLowerCase()).join(' ');
+ const r=s=>s[Math.random()*s.length|0],o=[];
+ for(let i=0;i<16;i++){let n=2+(Math.random()*4|0),c='';for(let j=0;j<n;j++)c+=r(Math.random()<.7?l.nw:l.k);o.push(c)}
+ return o.join(' ');
+}
+function list(){$('#ll').innerHTML=L.map((l,i)=>'<button class="ls'+(i===li?' on':'')+'" data-i="'+i+'">'+(done.includes(i)?'✓ ':(i+1)+'. ')+l.n+'</button>').join('');
+ $$('#ll .ls').forEach(b=>b.onclick=()=>startLesson(+b.dataset.i))}
+function startLesson(i){
+ clearInterval(D.iv);li=i;D={t:gen(L[i]),i:0,keys:0,bad:0,t0:0,fin:false};
+ $('#tipc').innerHTML='<h3>'+L[i].n+'</h3><div>'+L[i].tip+'</div>';
+ $('#lres').hidden=true;list();draw();
+ if(document.activeElement)document.activeElement.blur();
+}
+function draw(){
+ $('#drill').innerHTML=[...D.t].map((c,k)=>'<span class="'+(k<D.i?'ok':k===D.i?'cur':'')+(c===' '?' sp':'')+'">'+(c===' '?'&nbsp;':c)+'</span>').join('');
+ const c=D.t[D.i];$$('#kb .nx').forEach(e=>e.classList.remove('nx'));
+ if(c!==undefined&&KB[c]){KB[c].classList.add('nx');const n=FM[c];
+  $('#fi').innerHTML='<span class="chip f'+n+'"></span> Tekan <b>'+(c===' '?'spasi':c.toUpperCase())+'</b> dengan <b>'+FN[n]+'</b>'}
+ else $('#fi').textContent='';
+ upd();
+}
+function upd(){
+ const el=D.t0?Math.max((Date.now()-D.t0)/1000,3):0;
+ $('#lP').textContent=Math.round(D.i/D.t.length*100)+'%';
+ $('#lW').textContent=el?Math.round(D.i/5/(el/60)):0;
+ $('#lA').textContent=(D.keys?Math.round((D.keys-D.bad)/D.keys*100):100)+'%';
+}
+function flash(el,c){if(!el)return;el.classList.remove(c);void el.offsetWidth;el.classList.add(c);setTimeout(()=>el.classList.remove(c),180)}
+function endLesson(){
+ D.fin=true;clearInterval(D.iv);draw();
+ const s=Math.max((Date.now()-D.t0)/1000,1),wpm=Math.round(D.t.length/5/(s/60)),acc=Math.round((D.keys-D.bad)/D.keys*100),ok=acc>=90;
+ if(ok&&!done.includes(li)){done.push(li);store.set('done',done);list()}
+ $('#lres').innerHTML='<h3>'+(ok?'Pelajaran selesai!':'Belum lulus')+'</h3><p>Kecepatan <b>'+wpm+'</b> kata per menit dengan akurasi <b>'+acc+'%</b>. '+(ok?'Akurasi di atas 90%, kamu boleh lanjut.':'Akurasi masih di bawah 90%. Ulangi dengan lebih pelan dan utamakan ketepatan dulu.')+'</p><button id="rp">Ulangi pelajaran</button> '+(li<L.length-1?'<button class="on" id="nl">Pelajaran berikutnya</button>':'');
+ $('#lres').hidden=false;$('#rp').onclick=()=>startLesson(li);if($('#nl'))$('#nl').onclick=()=>startLesson(li+1);
+}
+
+/* ---------- Navigasi dan papan ketik ---------- */
+$$('.tab').forEach(b=>b.onclick=()=>{
+ view=b.dataset.v;clearInterval(T.iv);clearInterval(D.iv);
+ $$('.tab').forEach(x=>x.classList.toggle('on',x===b));
+ $('#tes').hidden=view!=='tes';$('#belajar').hidden=view!=='belajar';
+ view==='tes'?reset():startLesson(li);
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){view==='tes'?reset():startLesson(li);return}
+ if(e.ctrlKey||e.metaKey||e.altKey||e.key.length!==1)return;
+ if(view==='tes'){if(!T.fin&&document.activeElement!==inp)inp.focus();return}
+ if(D.fin)return;
+ e.preventDefault();
+ const k=e.key.toLowerCase();
+ if(!D.t0){D.t0=Date.now();D.iv=setInterval(upd,300)}
+ D.keys++;
+ if(k===D.t[D.i]){flash(KB[k],'hit');D.i++;if(D.i>=D.t.length){D.keys=D.keys;return endLesson()}}
+ else{D.bad++;flash(KB[k],'bad')}
+ draw();
+});
+reset();
+</script>
+</body>
+</html>
